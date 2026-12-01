@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lgpd-rag-app
+  labels:
+    app: lgpd-rag
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lgpd-rag
+  template:
+    metadata:
+      labels:
+        app: lgpd-rag
+    spec:
+      containers:
+      - name: lgpd-rag-container
+        image: lgpd-rag-app:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+          - containerPort: 8501
+        envFrom:
+          - secretRef:
+              name: lgpd-rag-secrets
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lgpd-rag-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: lgpd-rag
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8501
