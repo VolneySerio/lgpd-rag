@@ -1,4 +1,6 @@
-venv/
-logs/
-Anime_Recomender.egg-info/
 .env
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+logs/

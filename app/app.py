@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 st.set_page_config(
     page_title="LGPD Assistant",
-    page_icon="🔒",
+    page_icon="",
     layout="centered"
 )
 
@@ -88,7 +88,7 @@ query = st.text_area(
         "Quais boas práticas devo adotar para proteger esses dados "
         "de acordo com a LGPD?"
     ),
-    height=100,
+    height="content",
     label_visibility="collapsed"
 )
 
@@ -120,9 +120,3 @@ if st.button(
 
 
 st.divider()
-
-st.caption(
-    "Esta ferramenta possui caráter informativo e educacional. "
-    "As recomendações não substituem orientação jurídica especializada. "
-    "Não insira dados pessoais reais ou informações confidenciais."
-)
