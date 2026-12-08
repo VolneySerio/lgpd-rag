@@ -1,0 +1,1 @@
+#Possibildade de usar pydantic para validação 

@@ -9,6 +9,7 @@ class LGPDRecommender:
             api_key=api_key,
             model=model_name,
             temperature=0
+            #mudar rede neural
         )
 
         self.prompt = get_lgpd_prompt()

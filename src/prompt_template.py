@@ -1,4 +1,7 @@
 from langchain_core.prompts import PromptTemplate
+#Talvez usar pydantic para estruturar o output
+
+
 
 def get_lgpd_prompt():
     template = """
