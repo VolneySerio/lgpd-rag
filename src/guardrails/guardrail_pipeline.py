@@ -7,7 +7,10 @@ from .base import (
     ContextData,
     OutputData
 )
+from time import perf_counter
+from utils.logger import get_logger
 
+logger = get_logger(__name__)
 
 T = TypeVar("T")
 
@@ -32,9 +35,35 @@ class GuardrailPipeline:
 
         for guard in guards:
 
-            result = guard.evaluate(content)
+            #aqui eu tive que dropar, pai amado tenho que estudar um nivel extra de python depois de hoje
+            guard_name = type(guard).__name__
+            
+            start = perf_counter()
+
+            try:
+                result = guard.evaluate(content)
+
+            except Exception:
+                logger.error(
+                    f"Guardrail execution failed: {guard_name}"
+                )
+                raise
+
+            elapsed = (perf_counter() - start) * 1000
+
+            logger.info(
+                f"Guardrail={guard_name} "
+                f"Action={result.action.value} "
+                f"Latency={elapsed:.2f}ms"
+            )
 
             if result.action == GuardrailAction.BLOCK:
+
+                logger.warning(
+                    f"Request blocked by {guard_name} "
+                    f"Reason={result.reason}"
+                )
+
                 raise GuardrailBlocked(result.reason)
 
             if result.content is None:
