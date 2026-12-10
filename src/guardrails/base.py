@@ -34,3 +34,7 @@ class BaseGuardrail(ABC, Generic[T]):
     @abstractmethod
     def evaluate(self, content: T) -> GuardrailResult[T]:
         pass
+
+
+class GuardrailBlocked(Exception):
+    pass

@@ -1,10 +1,12 @@
 from langchain_classic.chains import RetrievalQA
 from langchain_groq import ChatGroq
 from src.prompt_template import get_lgpd_prompt
-
+from src.guardrails.guardrail_pipeline import GuardrailPipeline
+from src.guardrails.base import GuardrailBlocked
 
 class LGPDRecommender:
-    def __init__(self, retriever, api_key: str, model_name: str):
+    def __init__(self, retriever ,api_key: str, model_name: str, guardrails: GuardrailPipeline):
+        self.guardrails = guardrails
         self.llm = ChatGroq(
             api_key=api_key,
             model=model_name,
@@ -23,5 +25,15 @@ class LGPDRecommender:
         )
 
     def get_recommendation(self, query: str):
-        result = self.qa_chain.invoke({"query": query})
-        return result["result"]
+
+        try:
+            # passando o input pra validar o tamanho do prompt
+            query = self.guardrails.validate_input(query)
+            
+            result = self.qa_chain.invoke({"query": query})
+
+            return result["result"]
+        
+        except GuardrailBlocked:
+
+            return "Não foi possível processar a solicitação"

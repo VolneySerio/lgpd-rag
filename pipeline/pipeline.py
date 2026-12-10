@@ -5,11 +5,20 @@ from src.recommender import LGPDRecommender
 from config.config import GROQ_API_KEY, MODEL_NAME
 from utils.logger import get_logger
 from utils.custom_exception import CustomException
+from src.guardrails.guardrail_pipeline import GuardrailPipeline
+from src.guardrails.input.content_filter import ContentFilter
 
 logger = get_logger(__name__)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+guardrails = GuardrailPipeline(
+    input_guards=[
+        ContentFilter()
+    ],
+    context_guards=[],
+    output_guards=[]
+)
 
 class LGPDRecommenderPipeline:
     def __init__(self, persist_dir=os.path.join(BASE_DIR, "chroma_db")):
