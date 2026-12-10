@@ -37,6 +37,7 @@ class LGPDRecommenderPipeline:
 
     def recommend(self, query: str) -> str:
         try:
+            #Pensar no middleware para call limit
             logger.info("Received a query")
 
             recommendation = self.recommender.get_recommendation(query)
